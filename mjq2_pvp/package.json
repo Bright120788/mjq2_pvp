@@ -1,0 +1,13 @@
+{
+  "name": "mjq2-pvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "马嘉棋2 双人联机服务器（多房间：/host/<房间号> 与 /join/<房间号>）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.21.3"
+  }
+}

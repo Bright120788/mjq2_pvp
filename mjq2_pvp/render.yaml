@@ -1,0 +1,23 @@
+# Render 一键部署配置（免费版）。用法：
+#   1. 把整个项目推到 GitHub 仓库（.gitignore 已排除 node_modules 等大文件）
+#   2. Render → New → Blueprint → 选该仓库 → Apply
+#   3. 等构建完成，访问 https://<服务名>.onrender.com
+# 免费实例：512MB RAM；闲置 15 分钟休眠（休眠不消耗 instance-hours，但内存里的房间会丢），
+# 首次访问冷启动约 1 分钟，期间页面转圈属正常。
+services:
+  - type: web
+    name: mjq2-pvp
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      # 云环境本来就不会自动开浏览器（server.js 用 process.env.PORT 判断），
+      # 这里显式写死，避免以后改动那处判断时误开。
+      - key: MJQ2_NO_OPEN
+        value: "1"
